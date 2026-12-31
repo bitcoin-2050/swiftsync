@@ -1,0 +1,69 @@
+[package]
+name = "bitcoin2050-swiftsync-fuzz"
+version = "0.0.0"
+description = "Fuzz targets of bitcoin2050-swiftsync: `cargo +nightly fuzz run <target>`."
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+# The libFuzzer driver cargo-fuzz uses.
+libfuzzer-sys = "0.4"
+bitcoin2050-swiftsync = { path = ".." }
+bitcoin2050-primitives = "1.0.0"
+
+# A workspace of its own: fuzzing builds with nightly and sanitizers.
+[workspace]
+members = ["."]
+
+# The lints of the crate, copied: this workspace cannot inherit them.
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+# A new variant of an enum is handled where it is matched, never lost in a `_`.
+wildcard_enum_match_arm = "warn"
+
+[[bin]]
+name = "hintsfile"
+path = "fuzz_targets/hintsfile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "spent_coins"
+path = "fuzz_targets/spent_coins.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "undo_record"
+path = "fuzz_targets/undo_record.rs"
+test = false
+doc = false
+bench = false

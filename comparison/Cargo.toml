@@ -1,0 +1,52 @@
+[package]
+name = "bitcoin2050-swiftsync-comparison"
+version = "0.0.0"
+description = "bitcoin2050-swiftsync beside the other crate that reads hints files: the same bytes, and the time each takes."
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+bitcoin2050-swiftsync = { path = ".." }
+bitcoin2050-primitives = "1.0.0"
+bitcoin2050-utxo-store = "1.0.0"
+# The crate ours is compared with.
+hintsfile = "=0.2.1"
+# The sum of a list, written by hand.
+sha2 = "=0.11.3"
+
+# A workspace of its own: nobody needs the other crate to use or test this one.
+[workspace]
+members = ["."]
+
+# The lints of the crate, copied: this workspace cannot inherit them.
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+# A new variant of an enum is handled where it is matched, never lost in a `_`.
+wildcard_enum_match_arm = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
