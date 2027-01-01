@@ -1,5 +1,7 @@
 # bitcoin2050-swiftsync
 
+[![tests](https://github.com/bitcoin-2050/swiftsync/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/swiftsync/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-swiftsync)](https://crates.io/crates/bitcoin2050-swiftsync) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-swiftsync)](https://docs.rs/bitcoin2050-swiftsync) [![license](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](https://github.com/bitcoin-2050/swiftsync/blob/main/LICENSE)
+
 ![bitcoin2050-swiftsync checks the blocks of a chain in any order: two sums are compared at the end, and they are equal when everything was true.](https://bitcoin2050.org/pictures/swiftsync/cover.svg)
 
 A Bitcoin node checks every block since 2009, one after the other. SwiftSync removes this order: the blocks are checked in any order, on as many threads as you have, without a set of coins, and a last comparison of two sums says whether everything was true. This crate does it, as BIP455, BIP456 and BIP457 describe it. The same comparison tells whether two lists of anything hold the same lines.
